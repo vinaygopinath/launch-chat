@@ -109,7 +109,7 @@ class MainActivityUsernameSelectionDialogTest {
             )
         )
 
-        val expectedUrl = "https://t.me/$firstUsername"
+        val expectedUrl = "tg://resolve?domain=$firstUsername&text="
         assertIntentNavigation(Intent.ACTION_VIEW, expectedUrl) {
             onView(withText(firstUsername)).perform(click())
         }

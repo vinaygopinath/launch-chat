@@ -127,17 +127,20 @@ data class ChatApp(
                 ChatApp(
                     name = PREDEFINED_CHAT_APP_TELEGRAM_NAME,
                     identifierType = IdentifierType.BOTH_PHONE_NUMBER_AND_USERNAME,
-                    launchType = LaunchType.URL_ONLY,
-                    intentPackageSelection = "org.telegram.messenger",
-                    phoneNumberLaunchIntent = null,
-                    phoneNumberLaunchUrl = "https://t.me/[phone-number]",
-                    usernameLaunchIntent = null,
-                    usernameLaunchUrl = "https://t.me/[username]",
+                    launchType = LaunchType.BOTH_URL_AND_INTENT,
+                    // No package, so tg:// links also open in third-party Telegram clients
+                    intentPackageSelection = null,
+                    phoneNumberLaunchIntent = "tg://resolve?phone=[phone-number]&text=[message]",
+                    phoneNumberLaunchUrl = "https://t.me/+[phone-number]?text=[message]",
+                    usernameLaunchIntent = "tg://resolve?domain=[username]&text=[message]",
+                    usernameLaunchUrl = "https://t.me/[username]?text=[message]",
                     isPredefined = true,
                     isEnabled = true,
                     createdAt = currentTime,
                     deletedAt = null,
-                    phoneNumberFormat = PhoneNumberFormat.WITH_PLUS_PREFIX,
+                    // One format serves both links: tg://resolve takes the number without "+",
+                    // while the t.me URL template adds the "+" itself
+                    phoneNumberFormat = PhoneNumberFormat.WITHOUT_PLUS_PREFIX,
                     position = 3
                 ),
                 ChatApp(
