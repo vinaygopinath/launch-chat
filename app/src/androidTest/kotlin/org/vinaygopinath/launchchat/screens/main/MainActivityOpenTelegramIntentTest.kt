@@ -59,7 +59,7 @@ class MainActivityOpenTelegramIntentTest {
     fun launchesTelegramChatWithTheEnteredNumber() {
         val phoneNumber = "+1555555555"
         onView(withId(R.id.phone_number_input)).perform(replaceText(phoneNumber))
-        val expectedUrl = "https://t.me/$phoneNumber"
+        val expectedUrl = "tg://resolve?phone=1555555555&text="
 
         assertIntentNavigation(Intent.ACTION_VIEW, expectedUrl) {
             onView(withText(ChatApp.PREDEFINED_CHAT_APP_TELEGRAM_NAME)).perform(click())
@@ -70,7 +70,20 @@ class MainActivityOpenTelegramIntentTest {
     fun launchesTelegramChatWithTheEnteredUsername() {
         val username = "testuser"
         onView(withId(R.id.phone_number_input)).perform(replaceText(username))
-        val expectedUrl = "https://t.me/$username"
+        val expectedUrl = "tg://resolve?domain=$username&text="
+
+        assertIntentNavigation(Intent.ACTION_VIEW, expectedUrl) {
+            onView(withText(ChatApp.PREDEFINED_CHAT_APP_TELEGRAM_NAME)).perform(click())
+        }
+    }
+
+    @Test
+    fun launchesTelegramChatWithTheEnteredNumberAndMessage() {
+        val phoneNumber = "+1555555555"
+        val someMessage = "Hi!"
+        onView(withId(R.id.phone_number_input)).perform(replaceText(phoneNumber))
+        onView(withId(R.id.message_input)).perform(replaceText(someMessage))
+        val expectedUrl = "tg://resolve?phone=1555555555&text=$someMessage"
 
         assertIntentNavigation(Intent.ACTION_VIEW, expectedUrl) {
             onView(withText(ChatApp.PREDEFINED_CHAT_APP_TELEGRAM_NAME)).perform(click())

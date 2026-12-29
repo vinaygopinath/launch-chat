@@ -25,7 +25,7 @@ import org.vinaygopinath.launchchat.utils.DateUtils
         Action::class,
         ChatApp::class
     ],
-    version = 5,
+    version = 6,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 3, to = 4)
@@ -43,6 +43,7 @@ abstract class AppDatabase : RoomDatabase() {
         private const val VERSION_3 = 3
         private const val VERSION_4 = 4
         private const val VERSION_5 = 5
+        private const val VERSION_6 = 6
 
         private val MIGRATION_2_3 = object : Migration(VERSION_2, VERSION_3) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -57,13 +58,32 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Switches the predefined Telegram app to tg:// links with message support
+        private val MIGRATION_5_6 = object : Migration(VERSION_5, VERSION_6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    UPDATE ${ChatApp.TABLE_NAME} SET
+                        launch_type = '${ChatApp.LaunchType.BOTH_URL_AND_INTENT.internalName}',
+                        intent_package_selection = NULL,
+                        phone_number_launch_intent = 'tg://resolve?phone=[phone-number]&text=[message]',
+                        phone_number_launch_url = 'https://t.me/+[phone-number]?text=[message]',
+                        username_launch_intent = 'tg://resolve?domain=[username]&text=[message]',
+                        username_launch_url = 'https://t.me/[username]?text=[message]',
+                        phone_number_format = '${ChatApp.PhoneNumberFormat.WITHOUT_PLUS_PREFIX.internalName}'
+                    WHERE is_predefined = 1 AND name = '${ChatApp.PREDEFINED_CHAT_APP_TELEGRAM_NAME}'
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun buildDatabase(context: Context, dateUtils: DateUtils): AppDatabase {
             return Room.databaseBuilder(
                 context,
                 AppDatabase::class.java,
                 "launch-chat"
             )
-                .addMigrations(MIGRATION_2_3, MIGRATION_4_5)
+                .addMigrations(MIGRATION_2_3, MIGRATION_4_5, MIGRATION_5_6)
                 .build()
                 .addConditionalDataMigration(
                     condition = { it.chatAppDao().getCount() == 0 },
