@@ -56,9 +56,6 @@
     <string name="pref_missing_country_code_action_title">Tegevus, kui riigikood on puudu</string>
     <string name="pref_missing_country_code_action_description_recent_country_code_missing">⚠️ Valisid viimatikasutatud riigikoodi eelistuse, kuid sellist väärtust ei leidu. Proovi alustada vestlust telefoninumbriga, kus on riigikood olemas</string>
     <string name="pref_default_country_code_description_set">Kasuta riigikoodi +%1$d</string>
-    <string name="select_contacts_not_ready_dialog_title">Pole veel implementeeritud!</string>
-    <string name="select_contacts_not_ready_dialog_message">See funktsionaalsus pole veel saadaval. Siiski oskab Launch Chat avada kontaktiandmeid, kui avad oma nutiseadmes kontaktide rakenduse ning jagad sealt kontakti Launch Chatiga. \n\nVaata õppevideot https://github.com/vinaygopinath/launch-chat/pull/18</string>
-    <string name="select_contacts_not_ready_dialog_neutral_button">Selge</string>
     <string name="delete_confirmation_title">Kinnitus ajaloo kustutamisele</string>
     <string name="delete_confirmation_text">Kas oled kindel, et soovid valitud kirjed ajaloost kustutada? Seda tegevust ei saa tagasi pöörata.</string>
     <string name="delete_confirmation_positive_button">Kustuta</string>
