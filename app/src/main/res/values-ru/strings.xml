@@ -54,9 +54,6 @@
     <string name="replace_input_title">Заменить вводимые данные</string>
     <string name="replace_input_positive_button">Заменить вводимые данные</string>
     <string name="replace_input_neutral_button">Отклонить</string>
-    <string name="select_contacts_not_ready_dialog_title">Еще не реализовано!</string>
-    <string name="select_contacts_not_ready_dialog_message">Эта функция пока недоступна. Однако Launch Chat может открывать контакты, если вы откроете приложение \'Контакты\' и поделитесь контактом с Launch Chat.\n\nДемонстрационное видео доступно по ссылке: https://github.com/vinaygopinath/launch-chat/pull/18</string>
-    <string name="select_contacts_not_ready_dialog_neutral_button">Получить</string>
     <string name="button_choose_from_contacts">Выберите один из контактов</string>
     <string name="phone_number_selection_dialog_title">Обнаружено несколько телефонных номеров</string>
 </resources>
